@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/processor"
 )
 
 // Build creates one NVD citation and one repository citation per deterministic

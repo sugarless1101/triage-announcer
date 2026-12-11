@@ -41,7 +41,7 @@ REMOTE_URL = "https://ollama.fixture.invalid"
 
 def source_files():
     # Real citation-fix source, but not a compilable project: builds are mocked.
-    return {name: (ROOT / name.removeprefix("vulns-news/")).read_bytes()
+    return {name: (ROOT / name.removeprefix("triage-announcer/")).read_bytes()
             for name in sorted(builder.REQUIRED_SOURCE_FILES)}
 
 
@@ -254,7 +254,7 @@ class SetupTests(OfflineCellTests):
 
         def mkdtemp(*, prefix, dir):
             self.assertEqual(dir, "/content")
-            self.assertEqual(prefix, "vulns-news-analysis-")
+            self.assertEqual(prefix, "triage-announcer-analysis-")
             return real_mkdtemp(prefix=prefix, dir=self.root)
 
         self.mkdtemp = Mock(side_effect=mkdtemp)
@@ -354,7 +354,7 @@ class SetupTests(OfflineCellTests):
         self.assertEqual(self.namespace["analysis_env"]["PATH"].split(os.pathsep)[0], str(self.go.parent))
         for name, content in source_files().items():
             self.assertEqual((work / name).read_bytes(), content)
-        self.assertIn("generateWithCitationRetry", (work / "vulns-news/src/processor/citations.go").read_text())
+        self.assertIn("generateWithCitationRetry", (work / "triage-announcer/src/processor/citations.go").read_text())
         self.assertIn(hashlib.sha256(payload).hexdigest(), self.stdout.getvalue())
 
     def test_fresh_setup_namespace_can_resume_through_model_analysis_and_backup(self):
@@ -448,7 +448,7 @@ class SetupTests(OfflineCellTests):
 
     def test_missing_citation_fix_rejected_before_installs_or_builds(self):
         entries = source_files()
-        del entries["vulns-news/src/processor/citations.go"]
+        del entries["triage-announcer/src/processor/citations.go"]
         with self.assertRaisesRegex(AssertionError, "引用ID修正版.*citations.go"):
             self.setup(source_zip(entries.items()))
         self.commands.assert_not_called()
@@ -456,10 +456,10 @@ class SetupTests(OfflineCellTests):
         self.assertIs(self.namespace["analysis_setup_ready"], False)
 
     def test_unsafe_zip_rejected_before_extracting_any_member(self):
-        link = ZipInfo("vulns-news/link")
+        link = ZipInfo("triage-announcer/link")
         link.create_system = 3
         link.external_attr = (stat.S_IFLNK | 0o777) << 16
-        for name in ("../escaped", "vulns-news/../../escaped", str(self.root / "escaped"), link):
+        for name in ("../escaped", "triage-announcer/../../escaped", str(self.root / "escaped"), link):
             with self.subTest(name=name):
                 entries = [*source_files().items(), (name, b"outside target")]
                 with self.assertRaisesRegex(AssertionError, "安全に展開できないZIP"):

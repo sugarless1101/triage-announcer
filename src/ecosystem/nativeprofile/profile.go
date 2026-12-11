@@ -13,8 +13,8 @@ import (
 	"sort"
 	"strings"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/traversal"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/traversal"
 )
 
 type Fragment struct {

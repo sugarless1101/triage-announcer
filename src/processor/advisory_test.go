@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/llm"
+	"triage-announcer/src/llm"
 )
 
 func advisoryInput(id string) Input {

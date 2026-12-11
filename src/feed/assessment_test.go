@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/assessment"
-	"vulns-news/src/domain"
-	"vulns-news/src/processor"
+	"triage-announcer/src/assessment"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/processor"
 )
 
 func TestBuildApplicabilityRemainsConservativeWithSourceAndAnalysis(t *testing.T) {

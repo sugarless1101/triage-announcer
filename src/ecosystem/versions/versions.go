@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/npm"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/npm"
 )
 
 // Versions implements matcher.VersionEvaluator. Its zero value is ready to use.

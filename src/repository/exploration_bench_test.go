@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 	"time"
-	"vulns-news/src/traversal"
+	"triage-announcer/src/traversal"
 )
 
 // This isolates enumeration overhead on identical synthetic directory trees.

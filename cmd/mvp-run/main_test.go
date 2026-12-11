@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	npmprofile "vulns-news/src/ecosystem/npm"
-	"vulns-news/src/matcher"
-	"vulns-news/src/nvd"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	npmprofile "triage-announcer/src/ecosystem/npm"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/processor"
 )
 
 type fakeAnalyzer struct {

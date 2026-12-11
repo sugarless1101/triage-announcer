@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // NormalizedVulnerability is the shared crawler/domain representation.

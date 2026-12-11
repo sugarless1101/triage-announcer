@@ -20,7 +20,7 @@ import type { FeedQuery, FeedSort, Severity } from './types/feed'
 const { route, navigate } = useNavigation()
 const apiJob = ref<AnalysisSnapshot | null>(null)
 const api = createFeedApi((url, job) => { if (url === repositoryUrl.value) apiJob.value = job })
-const activeStorageKey = 'vulns-news:api-active-repository:v1'
+const activeStorageKey = 'triage-announcer:api-active-repository:v1'
 function readActiveRepository() {
   try {
     const parsed = parseRepositoryUrl(sessionStorage.getItem(activeStorageKey))

@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"vulns-news/src/traversal"
+	"triage-announcer/src/traversal"
 )
 
 const (

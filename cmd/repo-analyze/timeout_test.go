@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/feed"
-	"vulns-news/src/processor"
-	"vulns-news/src/scananalyze"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/scananalyze"
 )
 
 // A watchdog cancels stuck tests without adding a parent deadline that would

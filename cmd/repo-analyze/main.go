@@ -15,12 +15,12 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/feed"
-	"vulns-news/src/llm"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/scananalyze"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/scananalyze"
 )
 
 type options struct {

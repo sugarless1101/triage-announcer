@@ -3,7 +3,7 @@ package npm
 import (
 	"strings"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // VersionEvaluator applies npm semantic-version precedence to normalized

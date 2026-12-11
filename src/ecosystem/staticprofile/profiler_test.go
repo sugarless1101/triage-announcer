@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 func fixture(t *testing.T, files map[string]string) string {

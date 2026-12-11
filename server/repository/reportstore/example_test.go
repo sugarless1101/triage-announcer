@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"vulns-news/server/repository/reportstore"
+	"triage-announcer/server/repository/reportstore"
 )
 
 func ExampleStore() {

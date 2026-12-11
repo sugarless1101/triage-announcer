@@ -3,7 +3,7 @@ package repository
 import (
 	"sort"
 	"strings"
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // Normalize ecosystem identities before matching, preserving per-file provenance.

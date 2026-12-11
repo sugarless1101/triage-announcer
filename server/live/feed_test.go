@@ -5,10 +5,10 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/server/model"
-	"vulns-news/src/domain"
-	"vulns-news/src/feed"
-	"vulns-news/src/scananalyze"
+	"triage-announcer/server/model"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/scananalyze"
 )
 
 func referenceItems(refs []domain.Reference) []model.FeedItem {

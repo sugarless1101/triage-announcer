@@ -19,14 +19,14 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/assessment"
-	"vulns-news/src/domain"
-	"vulns-news/src/feed"
-	"vulns-news/src/llm"
-	"vulns-news/src/osv"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/scananalyze"
+	"triage-announcer/src/assessment"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/scananalyze"
 )
 
 const testModel = "repo-analyze-test-model"

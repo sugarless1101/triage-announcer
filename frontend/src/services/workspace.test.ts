@@ -12,9 +12,9 @@ class MemoryStorage {
   removeItem(key: string) { this.values.delete(key) }
 }
 const makeStorage = () => ({ session: new MemoryStorage(), local: new MemoryStorage() })
-const guestKey = 'vulns-news:workspace:guest:v1'
-const activeKey = 'vulns-news:workspace:active:v1'
-const profileKey = (name: string) => `vulns-news:workspace:profile:v1:${encodeURIComponent(name)}`
+const guestKey = 'triage-announcer:workspace:guest:v1'
+const activeKey = 'triage-announcer:workspace:active:v1'
+const profileKey = (name: string) => `triage-announcer:workspace:profile:v1:${encodeURIComponent(name)}`
 const createRepository = (store: ReturnType<typeof createWorkspaceStore>, name = 'frontend') => {
   const result = store.addRepository(`https://github.com/example/${name}`)
   if (!result.ok) throw new Error(result.message)
@@ -236,7 +236,7 @@ describe('workspace persistence', () => {
       getItem: (key: string) => storage.session.getItem(key),
       removeItem: (key: string) => storage.session.removeItem(key),
       setItem: (key: string, value: string) => {
-        if (key === 'vulns-news:workspace:active:v1') throw new Error('Session write failed')
+        if (key === 'triage-announcer:workspace:active:v1') throw new Error('Session write failed')
         storage.session.setItem(key, value)
       },
     }
@@ -301,7 +301,7 @@ describe('workspace persistence', () => {
     const storage = makeStorage()
     const store = createWorkspaceStore(storage)
     expect(() => store.login('\uD800')).toThrow('表示名')
-    storage.session.setItem('vulns-news:workspace:active:v1', JSON.stringify({ version: 1, name: '\uD800' }))
+    storage.session.setItem('triage-announcer:workspace:active:v1', JSON.stringify({ version: 1, name: '\uD800' }))
     const restored = createWorkspaceStore(storage)
     expect(restored.snapshot().user).toBeNull()
     expect(restored.snapshot().storageError).not.toBe('')

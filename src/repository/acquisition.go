@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 const (

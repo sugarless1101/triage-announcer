@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/server/model"
-	"vulns-news/src/scanjob"
+	"triage-announcer/server/model"
+	"triage-announcer/src/scanjob"
 )
 
 func respond(w http.ResponseWriter, status int, value any) {

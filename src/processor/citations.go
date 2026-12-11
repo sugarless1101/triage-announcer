@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"vulns-news/src/llm"
+	"triage-announcer/src/llm"
 )
 
 // Only semantic citation errors can trigger another model call. JSON/schema,

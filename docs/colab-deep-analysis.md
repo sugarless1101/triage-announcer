@@ -24,7 +24,7 @@
 
 ## 1. 初期設定・修正版コードのビルド（CPU）
 
-**ソース同梱版は、そのままこのセルを実行してください。** 同梱ソースのSHA-256を確認してから展開します。ソースを同梱しない開発用ノートブック／このMarkdownから実行する場合のみ、`vulns-news-colab-typed-citations-20260926.zip` をアップロードします。旧ZIPには型別引用IDや候補失敗後の継続に未対応のものがあるため、この配布版を使用してください。ソースのハッシュ照合は破損検出であり、配布元の認証ではありません。信頼するノートブックだけを実行してください。
+**ソース同梱版は、そのままこのセルを実行してください。** 同梱ソースのSHA-256を確認してから展開します。ソースを同梱しない開発用ノートブック／このMarkdownから実行する場合のみ、`triage-announcer-colab-typed-citations-20260926.zip` をアップロードします。旧ZIPには型別引用IDや候補失敗後の継続に未対応のものがあるため、この配布版を使用してください。ソースのハッシュ照合は破損検出であり、配布元の認証ではありません。信頼するノートブックだけを実行してください。
 
 セル1は必要な変数を初期化し、別の一時フォルダを作ります。以前のファイルは削除・上書きしません。**新しいランタイムではセル1から実行し、復元するならセル2で `resume` を選んでください。** 同じランタイムで単に分析を再試行する場合は、セル1をやり直さずセル4だけを再実行します。
 
@@ -52,14 +52,14 @@ else:
     assert len(uploaded_source) == 1, "引用ID修正版のソースZIPを1つ選択してください"
     source_payload = next(iter(uploaded_source.values()))
 print("ソースSHA-256:", hashlib.sha256(source_payload).hexdigest())
-analysis_work = Path(tempfile.mkdtemp(prefix="vulns-news-analysis-", dir="/content"))
+analysis_work = Path(tempfile.mkdtemp(prefix="triage-announcer-analysis-", dir="/content"))
 with ZipFile(BytesIO(source_payload)) as z:
     assert z.testzip() is None, "ソースZIPが破損しています"
     for member in z.infolist():
         target = (analysis_work / member.filename).resolve()
         assert target.is_relative_to(analysis_work.resolve()) and not stat.S_ISLNK(member.external_attr >> 16), "安全に展開できないZIPエントリです"
     z.extractall(analysis_work)
-analysis_repo = analysis_work / "vulns-news"
+analysis_repo = analysis_work / "triage-announcer"
 for relative in ("cmd/repo-analyze/main.go", "cmd/repo-scan/main.go", "go.mod", "src/processor/citations.go"):
     assert (analysis_repo / relative).is_file(), f"引用ID修正版のソースが必要です: {relative} がありません"
 analysis_output = analysis_work / "analysis-results.json"
@@ -584,7 +584,7 @@ Markdownからノートブックを再生成できます。通常版はソース
 
 ```sh
 python3 -B docs/build_colab_notebook.py --output docs/colab-deep-analysis.ipynb
-python3 -B docs/build_colab_notebook.py --source-zip ../vulns-news-colab-typed-citations-20260926.zip --output ../colab-github-to-feed-typed-citations-20260926.ipynb
+python3 -B docs/build_colab_notebook.py --source-zip ../triage-announcer-colab-typed-citations-20260926.zip --output ../colab-github-to-feed-typed-citations-20260926.ipynb
 ```
 
 ```sh

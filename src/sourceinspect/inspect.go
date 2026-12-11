@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"vulns-news/src/traversal"
+	"triage-announcer/src/traversal"
 )
 
 // Fixed budgets apply to one Inspect invocation. They bound work and retained

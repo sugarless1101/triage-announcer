@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/nvd"
-	"vulns-news/src/osv"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/osv"
 )
 
 type fakeOSV struct {

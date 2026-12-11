@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/matcher"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/matcher"
 )
 
 func fixture() (domain.RepositoryProfile, domain.NormalizedVulnerability, domain.MatchCandidate) {

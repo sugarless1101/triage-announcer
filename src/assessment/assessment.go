@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // Status distinguishes missing proof from a bounded search with no result.

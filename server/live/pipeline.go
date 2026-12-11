@@ -9,14 +9,14 @@ import (
 	"os"
 	"time"
 
-	"vulns-news/src/llm"
-	"vulns-news/src/osv"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/repository"
-	"vulns-news/src/scananalyze"
-	"vulns-news/src/scanjob"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/repository"
+	"triage-announcer/src/scananalyze"
+	"triage-announcer/src/scanjob"
 )
 
 type Discover func(context.Context, scanjob.Request) (reposcan.State, error)

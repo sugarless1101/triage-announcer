@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
-	"vulns-news/src/osv"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
 )
 
 // Prepared is one alias group with positive, exact-version OSV query evidence.

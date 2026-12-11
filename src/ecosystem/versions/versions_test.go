@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
-	"vulns-news/src/matcher"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
+	"triage-announcer/src/matcher"
 )
 
 var _ matcher.VersionEvaluator = versions.Versions{}

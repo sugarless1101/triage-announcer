@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/npm"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/npm"
 )
 
 func TestNormalizeUsesPreferredFieldsAndPreservesCPE(t *testing.T) {

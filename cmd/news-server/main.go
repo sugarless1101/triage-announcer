@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"vulns-news/server/live"
+	"triage-announcer/server/live"
 )
 
 func main() {

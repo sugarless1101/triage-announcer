@@ -6,7 +6,7 @@
 
 MWS Cup 2026 ハッカソン / 開発チーム：**浜松鰻**
 
-リポジトリ名・Goモジュール名は `vulns-news` です。
+リポジトリ名・Goモジュール名は `triage-announcer` です。MWS Cup 2026 提出版のリポジトリ [K3NLatte/vulns-news](https://github.com/K3NLatte/vulns-news) を引き継いで改良しています。
 
 ## 工夫した点
 
@@ -38,8 +38,8 @@ CVSSは出典にある基本値です。リポジトリ固有の危険度、悪�
 Git、Go 1.25以上、Node.js 24.x、pnpmを使います（フロントエンドの検証環境はNode.js 24.15.0）。Linux・macOSでは、リポジトリの [Nix開発環境](flake.nix) に必要なツールをまとめています。WindowsではWSLを利用できます。以下のコマンドはリポジトリ直下で実行します。
 
 ```sh
-git clone https://github.com/K3NLatte/vulns-news.git
-cd vulns-news
+git clone https://github.com/sugarless1101/triage-announcer.git
+cd triage-announcer
 nix develop path:.
 pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend build

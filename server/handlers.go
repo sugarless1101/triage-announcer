@@ -7,7 +7,7 @@ import (
 	"mime"
 	"net/http"
 
-	"vulns-news/src/scanjob"
+	"triage-announcer/src/scanjob"
 )
 
 type api struct{ jobs *scanjob.Manager }

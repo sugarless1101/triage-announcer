@@ -6,9 +6,9 @@ import (
  "strings"
  "time"
 
- "vulns-news/server/model"
- "vulns-news/src/scananalyze"
-  "vulns-news/src/reposcan"
+ "triage-announcer/server/model"
+ "triage-announcer/src/scananalyze"
+  "triage-announcer/src/reposcan"
 )
 
 func stamp(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05.000Z") }

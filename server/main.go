@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"vulns-news/src/scanjob"
+	"triage-announcer/src/scanjob"
 )
 
 func main() {

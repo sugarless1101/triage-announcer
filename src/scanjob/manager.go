@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"vulns-news/src/repository"
+	"triage-announcer/src/repository"
 )
 
 var (

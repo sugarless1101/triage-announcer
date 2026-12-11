@@ -38,10 +38,10 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/llm"
-	"vulns-news/src/osv"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
 )
 
 var legacyFixtureIDs = []string{testAdvisoryID, "GHSA-3456-789c-fghj", "GHSA-4567-89cf-ghjm"}

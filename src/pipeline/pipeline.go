@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"vulns-news/src/feed"
-	"vulns-news/src/processor"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/processor"
 )
 
 // Analyzer is implemented by processor.Processor and can be replaced by a fake

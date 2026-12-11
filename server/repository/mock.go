@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"vulns-news/server/model"
+	"triage-announcer/server/model"
 )
 
 // ErrNotFound は指定された ID のデータが存在しないことを表す。

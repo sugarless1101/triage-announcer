@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/server/model"
-	"vulns-news/server/repository"
+	"triage-announcer/server/model"
+	"triage-announcer/server/repository"
 )
 
 func TestMockAPIFlow(t *testing.T) {

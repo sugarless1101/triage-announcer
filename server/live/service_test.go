@@ -11,11 +11,11 @@ import (
  "testing"
  "time"
 
- "vulns-news/server/model"
- "vulns-news/src/processor"
- "vulns-news/src/reposcan"
- "vulns-news/src/scananalyze"
- "vulns-news/src/scanjob"
+ "triage-announcer/server/model"
+ "triage-announcer/src/processor"
+ "triage-announcer/src/reposcan"
+ "triage-announcer/src/scananalyze"
+ "triage-announcer/src/scanjob"
 )
 
 const fixture="../../cmd/repo-analyze/testdata/pre-citation-fix"

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // VersionEvaluator applies ecosystem- or scheme-specific version semantics.

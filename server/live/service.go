@@ -15,11 +15,11 @@ import (
 	"sync"
 	"time"
 
-	"vulns-news/server/model"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/scananalyze"
-	"vulns-news/src/scanjob"
+	"triage-announcer/server/model"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/scananalyze"
+	"triage-announcer/src/scanjob"
 )
 
 type Config struct {

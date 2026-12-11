@@ -12,9 +12,9 @@ import (
 
 	jsonschema "github.com/santhosh-tekuri/jsonschema/v5"
 
-	"vulns-news/src/assessment"
-	"vulns-news/src/domain"
-	"vulns-news/src/llm"
+	"triage-announcer/src/assessment"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/llm"
 )
 
 const (
@@ -224,7 +224,7 @@ func ValidateOutputs(input Input, screening *ScreeningOutput, analysis *Analysis
 
 func compileSchema(name string, raw json.RawMessage) (*jsonschema.Schema, error) {
 	compiler := jsonschema.NewCompiler()
-	resourceURL := "https://vulns-news.local/schemas/" + name
+	resourceURL := "https://triage-announcer.local/schemas/" + name
 	if err := compiler.AddResource(resourceURL, bytes.NewReader(raw)); err != nil {
 		return nil, err
 	}

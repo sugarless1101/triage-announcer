@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/osv"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/reposcan"
 )
 
 func TestPlanNamespaceIdentity(t *testing.T) {

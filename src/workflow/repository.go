@@ -9,12 +9,12 @@ import (
 	"sort"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/evidence"
-	"vulns-news/src/matcher"
-	"vulns-news/src/nvd"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/evidence"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
 )
 
 const pageSize = 200

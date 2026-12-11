@@ -16,8 +16,8 @@ import (
 	"strings"
 	"unicode"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/traversal"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/traversal"
 )
 
 // Fragment contains declarations, not a fully resolved dependency graph.

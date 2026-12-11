@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"vulns-news/server/api"
+	"triage-announcer/server/api"
 )
 
 func main() {

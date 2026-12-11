@@ -21,18 +21,18 @@ from zipfile import ZipFile, ZipInfo
 
 DOCS = Path(__file__).resolve().parent
 MARKDOWN = DOCS / "colab-citation-recovery.md"
-EXPECTED_ZIP = "vulns-news-colab-citation-fix-20260926.zip"
+EXPECTED_ZIP = "triage-announcer-colab-citation-fix-20260926.zip"
 REQUIRED = (
     "bootstrap", "analysis_env", "analysis_work", "analysis_repo",
     "analysis_binary", "analysis_state", "analysis_output", "input_state",
     "MODEL", "BASE_URL", "LIMIT", "run_with_progress",
 )
 SOURCE_FILES = {
-    "vulns-news/go.mod": "module fixture\n",
-    "vulns-news/go.sum": "fixture dependencies\n",
-    "vulns-news/cmd/repo-analyze/main.go": "package main\n",
-    "vulns-news/cmd/repo-scan/main.go": "package main\n",
-    "vulns-news/src/processor/fixture.go": "package processor\n",
+    "triage-announcer/go.mod": "module fixture\n",
+    "triage-announcer/go.sum": "fixture dependencies\n",
+    "triage-announcer/cmd/repo-analyze/main.go": "package main\n",
+    "triage-announcer/cmd/repo-scan/main.go": "package main\n",
+    "triage-announcer/src/processor/fixture.go": "package processor\n",
 }
 
 
@@ -56,7 +56,7 @@ class RecoveryHarness:
     def __init__(self, root):
         self.root = root
         self.work = root / "existing-analysis"
-        self.repo = self.work / "vulns-news"
+        self.repo = self.work / "triage-announcer"
         self.repo.mkdir(parents=True)
         (self.repo / "old-source.txt").write_bytes(b"Keep the old source\n")
         self.binary = self.work / "repo-analyze"
@@ -203,7 +203,7 @@ class RecoveryTests(unittest.TestCase):
         h.build.assert_not_called()
         h.replace.assert_not_called()
         self.assert_preserved(h)
-        self.assertFalse(list(h.root.glob("vulns-news-citation-source-*")))
+        self.assertFalse(list(h.root.glob("triage-announcer-citation-source-*")))
 
     def test_success_preserves_settings_files_and_atomically_installs(self):
         h = self.harness()
@@ -276,7 +276,7 @@ class RecoveryTests(unittest.TestCase):
         self.assert_rejected_before_upload(h)
 
     def test_wrong_empty_or_multiple_uploads_are_rejected(self):
-        for uploaded in ({}, {"vulns-news-colab-deep-analysis-20260926.zip": source_zip()},
+        for uploaded in ({}, {"triage-announcer-colab-deep-analysis-20260926.zip": source_zip()},
                          {EXPECTED_ZIP: source_zip(), "extra.zip": source_zip()}):
             with self.subTest(names=list(uploaded)):
                 h = self.harness()
@@ -292,7 +292,7 @@ class RecoveryTests(unittest.TestCase):
             with self.subTest(suffix=suffix):
                 h = self.harness()
                 name = f"{Path(EXPECTED_ZIP).stem} ({suffix}).zip"
-                entries = dict(SOURCE_FILES, **{"vulns-news/upload-marker.txt": name})
+                entries = dict(SOURCE_FILES, **{"triage-announcer/upload-marker.txt": name})
                 h.upload.return_value = {name: source_zip(entries)}
                 h.execute()
                 self.assert_preserved(h, installed=True)
@@ -303,7 +303,7 @@ class RecoveryTests(unittest.TestCase):
     def test_unrelated_or_malformed_collision_names_are_rejected(self):
         stem = Path(EXPECTED_ZIP).stem
         names = [
-            "unrelated (1).zip", "vulns-news-colab-deep-analysis-20260926 (1).zip",
+            "unrelated (1).zip", "triage-announcer-colab-deep-analysis-20260926 (1).zip",
             f"{stem} (0).zip", f"{stem} (01).zip", f"{stem} (-1).zip",
             f"{stem} (one).zip", f"{stem} (１).zip", f"{stem}(1).zip",
             f"{stem}  (1).zip", f"{stem} (1) (2).zip", f"{stem} (1).ZIP",
@@ -319,12 +319,12 @@ class RecoveryTests(unittest.TestCase):
                 h.build.assert_not_called()
                 h.replace.assert_not_called()
                 self.assert_preserved(h)
-                self.assertFalse(list(h.root.glob("vulns-news-citation-source-*")))
+                self.assertFalse(list(h.root.glob("triage-announcer-citation-source-*")))
 
     def test_collision_name_still_requires_full_source_zip(self):
         h = self.harness()
         name = f"{Path(EXPECTED_ZIP).stem} (1).zip"
-        h.upload.return_value = {name: source_zip({"vulns-news/go.mod": "module fixture\n"})}
+        h.upload.return_value = {name: source_zip({"triage-announcer/go.mod": "module fixture\n"})}
         with self.assertRaisesRegex(RuntimeError, r"go\.sum が不足"):
             h.execute()
         h.build.assert_not_called()
@@ -352,7 +352,7 @@ class RecoveryTests(unittest.TestCase):
                     name: content for name, content in SOURCE_FILES.items()
                 }
                 if attack == "symlink":
-                    link = ZipInfo("vulns-news/link")
+                    link = ZipInfo("triage-announcer/link")
                     link.create_system = 3
                     link.external_attr = (stat.S_IFLNK | 0o777) << 16
                     entries[link] = str(h.work)
@@ -366,7 +366,7 @@ class RecoveryTests(unittest.TestCase):
                 h.build.assert_not_called()
                 h.replace.assert_not_called()
                 self.assert_preserved(h)
-                extracted = list(h.root.glob("vulns-news-citation-source-*"))
+                extracted = list(h.root.glob("triage-announcer-citation-source-*"))
                 self.assertEqual(len(extracted), 1)
                 self.assertEqual(list(extracted[0].iterdir()), [])
 
@@ -405,7 +405,7 @@ class RecoveryTests(unittest.TestCase):
     def test_failed_update_blocks_existing_cell4_and_collision_upload_can_retry(self):
         h = self.harness()
         retry_name = f"{Path(EXPECTED_ZIP).stem} (1).zip"
-        retry_source = dict(SOURCE_FILES, **{"vulns-news/upload-marker.txt": "retry payload"})
+        retry_source = dict(SOURCE_FILES, **{"triage-announcer/upload-marker.txt": "retry payload"})
         h.upload.side_effect = [
             {EXPECTED_ZIP: source_zip()}, {retry_name: source_zip(retry_source)},
         ]
@@ -430,7 +430,7 @@ class RecoveryTests(unittest.TestCase):
     def test_repeated_update_with_collision_keeps_previous_source_and_saved_work(self):
         h = self.harness()
         second_name = f"{Path(EXPECTED_ZIP).stem} (1).zip"
-        second_source = dict(SOURCE_FILES, **{"vulns-news/upload-marker.txt": "second payload"})
+        second_source = dict(SOURCE_FILES, **{"triage-announcer/upload-marker.txt": "second payload"})
         h.upload.side_effect = [
             {EXPECTED_ZIP: source_zip()}, {second_name: source_zip(second_source)},
         ]

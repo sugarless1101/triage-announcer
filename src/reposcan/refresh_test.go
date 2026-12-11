@@ -13,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/nvd"
-	"vulns-news/src/osv"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/osv"
 )
 
 func coverageProfile() domain.RepositoryProfile {

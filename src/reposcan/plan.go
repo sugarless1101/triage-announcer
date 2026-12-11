@@ -8,9 +8,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
-	"vulns-news/src/osv"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
+	"triage-announcer/src/osv"
 )
 
 var mavenName = regexp.MustCompile(`^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$`)

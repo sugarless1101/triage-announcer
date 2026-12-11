@@ -8,7 +8,7 @@ complete dependency resolver**. No coordinator integration is included.
 ## API
 
 ```go
-import "vulns-news/src/ecosystem/lockprofile"
+import "triage-announcer/src/ecosystem/lockprofile"
 
 fragment, err := lockprofile.Profile(checkoutDirectory)
 ```

@@ -14,7 +14,7 @@ import (
 	"sort"
 	"strings"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 const ecosystemName = "npm"

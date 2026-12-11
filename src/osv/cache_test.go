@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 func TestCacheAcrossCVEs(t *testing.T) {

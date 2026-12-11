@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 // Exercise the shipped CLI and restore path without touching the operator's .local/news.
-const temporary = mkdtempSync(join(tmpdir(), 'vulns-news-e2e-'))
+const temporary = mkdtempSync(join(tmpdir(), 'triage-announcer-e2e-'))
 const binary = join(temporary, process.platform === 'win32' ? 'news-server.exe' : 'news-server')
 const data = join(temporary, 'data')
 function run(command, args) {

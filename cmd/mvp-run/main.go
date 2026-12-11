@@ -17,17 +17,17 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
-	"vulns-news/src/evidence"
-	"vulns-news/src/feed"
-	"vulns-news/src/llm"
-	"vulns-news/src/matcher"
-	"vulns-news/src/nvd"
-	"vulns-news/src/osv"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
-	"vulns-news/src/repository"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
+	"triage-announcer/src/evidence"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/repository"
 )
 
 const nvdPageLimit = 200
@@ -156,7 +156,7 @@ func run() error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	workspace, err := os.MkdirTemp("", "vulns-news-")
+	workspace, err := os.MkdirTemp("", "triage-announcer-")
 	if err != nil {
 		return fmt.Errorf("create temporary workspace: %w", err)
 	}

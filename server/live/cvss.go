@@ -9,7 +9,7 @@ import (
 	cvss30 "github.com/pandatix/go-cvss/30"
 	cvss31 "github.com/pandatix/go-cvss/31"
 	cvss40 "github.com/pandatix/go-cvss/40"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/reposcan"
 )
 
 type sourceCVSS struct {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/llm"
+	"triage-announcer/src/llm"
 )
 
 func TestScreeningTypedCitations(t *testing.T) {

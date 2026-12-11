@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/reposcan"
 )
 
 func fixtureProfile(t *testing.T) string {

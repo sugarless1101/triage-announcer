@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/llm"
+	"triage-announcer/src/llm"
 )
 
 type citationGeneratorFunc func(context.Context, llm.ChatRequest) (llm.ChatResponse, error)

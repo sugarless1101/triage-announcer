@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/src/traversal"
+	"triage-announcer/src/traversal"
 )
 
 func TestRecognizedManifestBeyondBatches(t *testing.T) {

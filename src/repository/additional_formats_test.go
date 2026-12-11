@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 func TestAdditionalFormatsProfile(t *testing.T) {

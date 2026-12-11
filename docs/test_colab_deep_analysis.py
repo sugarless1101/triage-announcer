@@ -95,7 +95,7 @@ def write_json(path, value):
 class Cell2Harness:
     def __init__(self, work):
         self.work = work
-        self.repo = work / "vulns-news"
+        self.repo = work / "triage-announcer"
         self.repo.mkdir()
         self.env = {"GOTOOLCHAIN": "auto"}
         self.scan_binary = work / "repo-scan"

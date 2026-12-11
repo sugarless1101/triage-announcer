@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 // Normalize converts the NVD fields retained by this package into the backend

@@ -28,12 +28,12 @@ builder = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(builder)
 
 SOURCE_FILES = {
-    "vulns-news/go.mod": b"module vulns-news\n",
-    "vulns-news/cmd/repo-analyze/main.go": b"package main\n",
-    "vulns-news/cmd/repo-scan/main.go": b"package main\n",
-    "vulns-news/src/processor/citations.go": b"package processor\n",
-    "vulns-news/src/processor/schema.go": b"package processor\n",
-    "vulns-news/src/processor/types.go": b"package processor\n",
+    "triage-announcer/go.mod": b"module triage-announcer\n",
+    "triage-announcer/cmd/repo-analyze/main.go": b"package main\n",
+    "triage-announcer/cmd/repo-scan/main.go": b"package main\n",
+    "triage-announcer/src/processor/citations.go": b"package processor\n",
+    "triage-announcer/src/processor/schema.go": b"package processor\n",
+    "triage-announcer/src/processor/types.go": b"package processor\n",
 }
 FIXTURE_CELLS = [
     (
@@ -231,8 +231,8 @@ class NotebookBuilderTests(unittest.TestCase):
 class SourceZipTests(unittest.TestCase):
     def test_accepts_stored_and_compressed_archives_with_optional_directories(self):
         entries = list(SOURCE_FILES.items()) + [
-            ("vulns-news/", b""), ("vulns-news/src/", b""),
-            ("vulns-news/README.md", b"trusted fixture\n"),
+            ("triage-announcer/", b""), ("triage-announcer/src/", b""),
+            ("triage-announcer/README.md", b"trusted fixture\n"),
         ]
         for compression in (ZIP_STORED, ZIP_DEFLATED):
             with self.subTest(compression=compression):
@@ -249,14 +249,14 @@ class SourceZipTests(unittest.TestCase):
                     builder.validate_source_zip(source_zip(entries))
 
     def test_rejects_unsafe_paths_and_unexpected_roots(self):
-        for path in ("../escape", "/absolute", "vulns-news/../escape", "vulns-news/./file",
-                     "vulns-news//file", "vulns-news\\file", "C:/vulns-news/file",
-                     "vulns-news/C:/file", "other/file", "vulns-news"):
-            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Unsafe.*path|one vulns-news/ root"):
+        for path in ("../escape", "/absolute", "triage-announcer/../escape", "triage-announcer/./file",
+                     "triage-announcer//file", "triage-announcer\\file", "C:/triage-announcer/file",
+                     "triage-announcer/C:/file", "other/file", "triage-announcer"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Unsafe.*path|one triage-announcer/ root"):
                 builder.validate_source_zip(source_zip(list(SOURCE_FILES.items()) + [(path, b"bad")]))
 
     def test_rejects_nul_names_even_when_zipinfo_truncates_them(self):
-        for original, corrupt in ((b"vulns-news/badXname", b"vulns-news/bad\x00name"),
+        for original, corrupt in ((b"triage-announcer/badXname", b"triage-announcer/bad\x00name"),
                                   (b"Xulns-news/file", b"\x00ulns-news/file")):
             payload = source_zip(list(SOURCE_FILES.items()) + [(original.decode("ascii"), b"bad")])
             payload = payload.replace(original, corrupt)
@@ -265,9 +265,9 @@ class SourceZipTests(unittest.TestCase):
 
     def test_rejects_duplicate_files_directories_and_file_directory_aliases(self):
         extras = [
-            [("vulns-news/go.mod", b"duplicate")],
-            [("vulns-news/extra/", b""), ("vulns-news/extra/", b"")],
-            [("vulns-news/extra", b"file"), ("vulns-news/extra/", b"")],
+            [("triage-announcer/go.mod", b"duplicate")],
+            [("triage-announcer/extra/", b""), ("triage-announcer/extra/", b"")],
+            [("triage-announcer/extra", b"file"), ("triage-announcer/extra/", b"")],
         ]
         for extra in extras:
             with self.subTest(extra=extra), warnings.catch_warnings():
@@ -276,21 +276,21 @@ class SourceZipTests(unittest.TestCase):
                     builder.validate_source_zip(source_zip(list(SOURCE_FILES.items()) + extra))
 
     def test_rejects_file_parent_conflicts_in_either_archive_order(self):
-        extra = [("vulns-news/extra", b"file"), ("vulns-news/extra/child", b"child")]
+        extra = [("triage-announcer/extra", b"file"), ("triage-announcer/extra/child", b"child")]
         for ordered in (extra, list(reversed(extra))):
             with self.subTest(order=ordered), self.assertRaisesRegex(ValueError, "file/directory conflict"):
                 builder.validate_source_zip(source_zip(list(SOURCE_FILES.items()) + ordered))
 
     def test_rejects_symlinks_and_special_files(self):
         for kind in (stat.S_IFLNK, stat.S_IFIFO, stat.S_IFCHR, stat.S_IFBLK, stat.S_IFSOCK):
-            info = zip_info("vulns-news/link", kind | 0o777)
+            info = zip_info("triage-announcer/link", kind | 0o777)
             with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "symlink|special file"):
                 builder.validate_source_zip(source_zip(list(SOURCE_FILES.items()) + [(info, b"../outside")]))
 
     def test_rejects_inconsistent_directory_markers_and_directory_payloads(self):
-        for info, data in ((zip_info("vulns-news/extra", stat.S_IFDIR | 0o755), b""),
-                           (zip_info("vulns-news/extra/", stat.S_IFREG | 0o644), b""),
-                           (zip_info("vulns-news/extra/", stat.S_IFDIR | 0o755), b"unexpected")):
+        for info, data in ((zip_info("triage-announcer/extra", stat.S_IFDIR | 0o755), b""),
+                           (zip_info("triage-announcer/extra/", stat.S_IFREG | 0o644), b""),
+                           (zip_info("triage-announcer/extra/", stat.S_IFDIR | 0o755), b"unexpected")):
             with self.subTest(name=info.filename, mode=info.external_attr), self.assertRaisesRegex(ValueError, "Inconsistent"):
                 builder.validate_source_zip(source_zip(list(SOURCE_FILES.items()) + [(info, data)]))
 
@@ -300,8 +300,8 @@ class SourceZipTests(unittest.TestCase):
                 build(payload=payload)
 
     def test_crc_checks_include_nonrequired_files(self):
-        for target in ("vulns-news/go.mod", "vulns-news/extra.bin"):
-            payload = source_zip(list(SOURCE_FILES.items()) + [("vulns-news/extra.bin", b"unique-payload")])
+        for target in ("triage-announcer/go.mod", "triage-announcer/extra.bin"):
+            payload = source_zip(list(SOURCE_FILES.items()) + [("triage-announcer/extra.bin", b"unique-payload")])
             with ZipFile(BytesIO(payload)) as archive:
                 info = archive.getinfo(target)
             offset = info.header_offset

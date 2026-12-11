@@ -3,8 +3,8 @@ import { effectScope, nextTick, ref, toRaw } from 'vue'
 import { getSavedReportItems, historicalReports } from '../services/reports'
 import { useReportLibrary } from './useReportLibrary'
 
-const storageKey = 'vulns-news-report-lab-v2:guest'
-const ownerStorageKey = (id: string) => `vulns-news-report-lab-v2:user:${encodeURIComponent(id)}`
+const storageKey = 'triage-announcer-report-lab-v2:guest'
+const ownerStorageKey = (id: string) => `triage-announcer-report-lab-v2:user:${encodeURIComponent(id)}`
 const scopes: ReturnType<typeof effectScope>[] = []
 let stored: Map<string, string>
 

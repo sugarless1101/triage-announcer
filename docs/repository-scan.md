@@ -119,10 +119,10 @@ from urllib.request import urlopen
 
 uploaded = files.upload()
 assert len(uploaded) == 1, "今回の実装ZIPを1つアップロードしてください"
-work = Path(tempfile.mkdtemp(prefix="vulns-news-osv-", dir="/content"))
+work = Path(tempfile.mkdtemp(prefix="triage-announcer-osv-", dir="/content"))
 with ZipFile(BytesIO(next(iter(uploaded.values())))) as z:
     z.extractall(work)  # 自分が信頼するソースZIPだけを展開してください
-repo = work / "vulns-news"
+repo = work / "triage-announcer"
 assert (repo / "cmd/repo-scan/main.go").is_file(), repo
 
 if not shutil.which("git"):

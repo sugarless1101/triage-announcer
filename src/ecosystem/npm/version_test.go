@@ -3,7 +3,7 @@ package npm
 import (
 	"testing"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 func TestVersionEvaluatorEvaluate(t *testing.T) {

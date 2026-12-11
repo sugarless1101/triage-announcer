@@ -79,5 +79,5 @@ opt-in entry limits, symlink roots/files/directories, and a Linux FIFO.
 From the Windows editor environment:
 
 ```sh
-MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu --cd /path/to/vulns-news --exec /snap/bin/go test ./src/ecosystem/extralock
+MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu --cd /path/to/triage-announcer --exec /snap/bin/go test ./src/ecosystem/extralock
 ```

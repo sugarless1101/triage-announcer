@@ -2,7 +2,7 @@ package main
 
 import (
 	"net/http"
-	"vulns-news/src/scanjob"
+	"triage-announcer/src/scanjob"
 )
 
 func newRouter(jobs *scanjob.Manager) *http.ServeMux {

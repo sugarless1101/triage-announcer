@@ -3,8 +3,8 @@ package versions_test
 import (
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
 )
 
 func TestProfilerAliases(t *testing.T) {

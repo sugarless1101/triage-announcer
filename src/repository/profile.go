@@ -11,16 +11,16 @@ import (
 	"time"
 
 	"fmt"
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/extralock"
-	"vulns-news/src/ecosystem/lockprofile"
-	"vulns-news/src/ecosystem/manifestextra"
-	"vulns-news/src/ecosystem/nativeprofile"
-	npmprofile "vulns-news/src/ecosystem/npm"
-	"vulns-news/src/ecosystem/staticprofile"
-	"vulns-news/src/ecosystem/structuredlock"
-	"vulns-news/src/sourceinspect"
-	"vulns-news/src/traversal"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/extralock"
+	"triage-announcer/src/ecosystem/lockprofile"
+	"triage-announcer/src/ecosystem/manifestextra"
+	"triage-announcer/src/ecosystem/nativeprofile"
+	npmprofile "triage-announcer/src/ecosystem/npm"
+	"triage-announcer/src/ecosystem/staticprofile"
+	"triage-announcer/src/ecosystem/structuredlock"
+	"triage-announcer/src/sourceinspect"
+	"triage-announcer/src/traversal"
 )
 
 const (

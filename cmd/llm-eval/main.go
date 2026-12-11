@@ -15,11 +15,11 @@ import (
 	"os/signal"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/llm"
-	"vulns-news/src/matcher"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
 )
 
 const defaultInputPath = "testdata/scenarios/npm-affected-dependency/input.json"

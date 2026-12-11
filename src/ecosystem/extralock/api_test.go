@@ -3,8 +3,8 @@ package extralock_test
 import (
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/extralock"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/extralock"
 )
 
 // Compile-time checks keep the exported contract independent of parser internals.

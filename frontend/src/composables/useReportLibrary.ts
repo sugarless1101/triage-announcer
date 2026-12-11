@@ -7,7 +7,7 @@ import type { InvestigationJob } from '../types/investigation'
 import type { ReportLifecycle, SavedReportReference } from '../types/reports'
 import { isRecord, isStoredDate, MAX_ACTIVE_REPORT_JOBS, MAX_REPORT_JOBS, MAX_REPORT_SESSION_LENGTH, parseStoredJobs, parseStoredLifecycle } from '../services/reportSession'
 
-const storagePrefix = 'vulns-news-report-lab-v2'
+const storagePrefix = 'triage-announcer-report-lab-v2'
 const active = (job: InvestigationJob) => ['queued', 'collecting', 'analyzing'].includes(job.status)
 // Local scenario timing, independent of backend progress or scheduling contracts.
 const jobDuration = 6000

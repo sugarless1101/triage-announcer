@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"vulns-news/src/nvd"
+	"triage-announcer/src/nvd"
 )
 
 // Both contracts must coexist without changing main's return type or JSON shape.

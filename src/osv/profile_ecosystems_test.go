@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/extralock"
-	"vulns-news/src/ecosystem/nativeprofile"
-	"vulns-news/src/ecosystem/versions"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/extralock"
+	"triage-announcer/src/ecosystem/nativeprofile"
+	"triage-announcer/src/ecosystem/versions"
 )
 
 func TestLockProfilesPreserveOSVIdentity(t *testing.T) {

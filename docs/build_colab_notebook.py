@@ -4,7 +4,7 @@ Examples (from the project root)::
 
     python3 docs/build_colab_notebook.py --output docs/colab-deep-analysis.ipynb
     python3 docs/build_colab_notebook.py --output ../standalone.ipynb \
-        --source-zip ../vulns-news-colab-citation-fix-20260926.zip
+        --source-zip ../triage-announcer-colab-citation-fix-20260926.zip
 
 Markdown is the runtime source of truth. The builder never executes its cells or
 rewrites their setup/mode logic. Bundled exports only prepend the two assignments
@@ -29,12 +29,12 @@ from zipfile import BadZipFile, ZipFile
 DEFAULT_MARKDOWN = Path(__file__).resolve().with_name("colab-deep-analysis.md")
 EXPECTED_CODE_CELLS = 6
 REQUIRED_SOURCE_FILES = frozenset({
-    "vulns-news/go.mod",
-    "vulns-news/cmd/repo-analyze/main.go",
-    "vulns-news/cmd/repo-scan/main.go",
-    "vulns-news/src/processor/citations.go",
-    "vulns-news/src/processor/schema.go",
-    "vulns-news/src/processor/types.go",
+    "triage-announcer/go.mod",
+    "triage-announcer/cmd/repo-analyze/main.go",
+    "triage-announcer/cmd/repo-scan/main.go",
+    "triage-announcer/src/processor/citations.go",
+    "triage-announcer/src/processor/schema.go",
+    "triage-announcer/src/processor/types.go",
 })
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)(?:\r?\n)?$")
 
@@ -132,8 +132,8 @@ def validate_source_zip(payload):
                 if (not path or "\x00" in name or "\\" in name or ":" in name
                         or any(part in ("", ".", "..") for part in parts)):
                     raise ValueError(f"Unsafe source ZIP path: {name!r}")
-                if parts[0] != "vulns-news" or (len(parts) == 1 and not info.is_dir()):
-                    raise ValueError(f"Source ZIP must have one vulns-news/ root: {name!r}")
+                if parts[0] != "triage-announcer" or (len(parts) == 1 and not info.is_dir()):
+                    raise ValueError(f"Source ZIP must have one triage-announcer/ root: {name!r}")
                 if path in entries:
                     raise ValueError(f"Duplicate source ZIP path: {path!r}")
                 mode = stat.S_IFMT(info.external_attr >> 16)

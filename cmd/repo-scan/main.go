@@ -13,11 +13,11 @@ import (
 	"os/signal"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/nvd"
-	"vulns-news/src/osv"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/repository"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/repository"
 )
 
 type options struct {

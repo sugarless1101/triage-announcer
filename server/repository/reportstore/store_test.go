@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/server/repository/reportstore"
+	"triage-announcer/server/repository/reportstore"
 )
 
 func fixtureInput(t testing.TB) reportstore.Input {

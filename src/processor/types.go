@@ -1,6 +1,6 @@
 package processor
 
-import "vulns-news/src/domain"
+import "triage-announcer/src/domain"
 
 // Relevance is the first-stage relationship between a repository and a CVE.
 type Relevance string

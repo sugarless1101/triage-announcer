@@ -17,12 +17,12 @@ import (
 	"sync"
 	"testing"
 
-	"vulns-news/src/feed"
-	"vulns-news/src/llm"
-	"vulns-news/src/osv"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
-	"vulns-news/src/scananalyze"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/osv"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
+	"triage-announcer/src/scananalyze"
 )
 
 const rejectedCitationText = "REJECTED_MODEL_OUTPUT_MUST_NOT_BE_REPLAYED"

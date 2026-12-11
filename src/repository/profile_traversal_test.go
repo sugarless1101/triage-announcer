@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/assessment"
-	"vulns-news/src/domain"
-	"vulns-news/src/evidence"
-	"vulns-news/src/feed"
-	"vulns-news/src/matcher"
-	"vulns-news/src/processor"
-	"vulns-news/src/sourceinspect"
+	"triage-announcer/src/assessment"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/evidence"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/sourceinspect"
 )
 
 var traversalProfileTime = time.Date(2026, 9, 25, 12, 0, 0, 0, time.FixedZone("fixture", 3600))

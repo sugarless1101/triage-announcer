@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/traversal"
+	"triage-announcer/src/traversal"
 )
 
 func TestInspectTraversalDifferential(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/scanjob"
+	"triage-announcer/src/scanjob"
 )
 
 type scanFunc func(context.Context, scanjob.Request) (scanjob.Summary, error)

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"vulns-news/server/model"
+	"triage-announcer/server/model"
 )
 
 func TestMockAPIDefaultDataDirectory(t *testing.T) {

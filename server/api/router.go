@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"vulns-news/server/repository"
+	"triage-announcer/server/repository"
 )
 
 // NewRouter は取得先を各 handler に渡し、リクエストの振り分け先を登録する。

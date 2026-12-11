@@ -11,7 +11,7 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/server/repository/reportstore"
+	"triage-announcer/server/repository/reportstore"
 )
 
 // TestAnalysisArchiveCRUD は、元の分析アーカイブをリポジトリ内のテストデータではなく

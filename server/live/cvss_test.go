@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/reposcan"
 )
 
 func TestCVSSBaseVectors(t *testing.T) {

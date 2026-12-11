@@ -13,9 +13,9 @@ export interface WorkspaceStorage {
 
 type StoredValue = { kind: 'missing' } | { kind: 'failed' } | { kind: 'value'; value: unknown; raw: string }
 const maxStoredLength = 2_000_000
-const guestKey = 'vulns-news:workspace:guest:v1'
-const activeKey = 'vulns-news:workspace:active:v1'
-const profileKey = (name: string) => `vulns-news:workspace:profile:v1:${encodeURIComponent(name)}`
+const guestKey = 'triage-announcer:workspace:guest:v1'
+const activeKey = 'triage-announcer:workspace:active:v1'
+const profileKey = (name: string) => `triage-announcer:workspace:profile:v1:${encodeURIComponent(name)}`
 const statuses: ReviewStatus[] = ['unreviewed', 'investigating', 'resolved', 'not-affected']
 const emptyData = (): WorkspaceData => ({ repositories: [], activeRepositoryId: null, savedIds: [], savedReportReferences: {}, comments: [], reviewStatuses: {} })
 const copy = <T>(value: T): T => structuredClone(value)

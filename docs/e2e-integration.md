@@ -121,12 +121,12 @@ Goの結合テストは固定のスキャン状態とテスト用Analyzerでジ�
 手元の実解析をGo APIとフロント契約の両側で検証する場合、以下の環境変数には絶対パスを指定する：
 
 ```sh
-NEWS_TEST_SCAN=/path/to/vulns-news/.local/imported-nextjs/analysis-scan-state.json \
-NEWS_TEST_ANALYSIS=/path/to/vulns-news/.local/imported-nextjs/analysis-results.json \
-NEWS_TEST_FEED=/path/to/vulns-news/.local/validated-feed.json \
+NEWS_TEST_SCAN=/path/to/triage-announcer/.local/imported-nextjs/analysis-scan-state.json \
+NEWS_TEST_ANALYSIS=/path/to/triage-announcer/.local/imported-nextjs/analysis-results.json \
+NEWS_TEST_FEED=/path/to/triage-announcer/.local/validated-feed.json \
 go test ./server/live -run TestSavedAnalysisIntegration -v
 
-NEWS_TEST_FEED=/path/to/vulns-news/.local/validated-feed.json \
+NEWS_TEST_FEED=/path/to/triage-announcer/.local/validated-feed.json \
 pnpm --dir frontend test
 ```
 
@@ -159,7 +159,7 @@ NEWS_CAPTURE_SLIDES=1 pnpm --dir frontend test:e2e:live
 
 00〜03の4枚は1600×900（16:9）。解析例はテスト用lockfile由来の依存であり、Next.js本番環境での攻撃成立を証明するものではない。本文の更新案は保存済みLLM出力で、GUIの修正バージョン欄は未確認のまま。『解析完了』と『スキャン範囲が完全／安全』を区別して説明する。
 
-手元で操作する場合は、現在のサーバーをCtrl+Cで終了し、WSLの `/path/to/vulns-news` で `go run ./cmd/news-server -model=""` を実行する。http://127.0.0.1:8080/ を開き、「保存済み解析結果」の「vercel/next.js — 結果を開く」を押すだけで閲覧できる。URL入力・登録POST・新規スキャン・LLM呼び出しは不要。古い画面が残る場合はCtrl+F5。終了はCtrl+C。
+手元で操作する場合は、現在のサーバーをCtrl+Cで終了し、WSLの `/path/to/triage-announcer` で `go run ./cmd/news-server -model=""` を実行する。http://127.0.0.1:8080/ を開き、「保存済み解析結果」の「vercel/next.js — 結果を開く」を押すだけで閲覧できる。URL入力・登録POST・新規スキャン・LLM呼び出しは不要。古い画面が残る場合はCtrl+F5。終了はCtrl+C。
 
 一覧は実APIから取得し、0件時は取り込み案内、通信失敗時は再取得操作を表示する。保存済みの未完了解析も部分結果として開ける。新しい結果の追加は既存import CLIを使用し、サーバー再起動後に一覧から選ぶ。JSON単独アップロードは実装しない（対応するscan stateが必要）。URL登録フォームはスキャン有効モードだけの折りたたみ導線として残す。
 

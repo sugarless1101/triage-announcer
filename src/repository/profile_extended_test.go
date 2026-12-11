@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/sourceinspect"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/sourceinspect"
 )
 
 func TestProfileCombinesMixedRepositoryDeclarationsAndObservations(t *testing.T) {

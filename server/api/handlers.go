@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"vulns-news/server/repository"
+	"triage-announcer/server/repository"
 )
 
 const (

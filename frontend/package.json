@@ -1,5 +1,5 @@
 {
-  "name": "vulns-news-frontend",
+  "name": "triage-announcer-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",

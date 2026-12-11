@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/feed"
-	"vulns-news/src/llm"
-	"vulns-news/src/matcher"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/llm"
+	"triage-announcer/src/matcher"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
 )
 
 type scriptedGenerator struct {

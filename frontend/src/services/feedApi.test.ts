@@ -11,7 +11,7 @@ const query: FeedQuery = { scope: 'all', search: '', severity: 'all', sort: 'new
 const repositoryQuery: FeedQuery = { ...query, scope: 'repository', repositoryUrl: 'https://github.com/Example/Mock-Service' }
 const canonicalUrl = 'https://github.com/example/mock-service'
 const ids = { repository_id: 'repo-001', job_id: 'job-001' }
-const storageKey = 'vulns-news:api-registrations:v1'
+const storageKey = 'triage-announcer:api-registrations:v1'
 const response = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status })
 function mockFetch() {
   const fetch = vi.fn<typeof globalThis.fetch>()

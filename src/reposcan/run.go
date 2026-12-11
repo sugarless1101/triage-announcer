@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/ecosystem/versions"
-	"vulns-news/src/nvd"
-	"vulns-news/src/osv"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/ecosystem/versions"
+	"triage-announcer/src/nvd"
+	"triage-announcer/src/osv"
 )
 
 var cveID = regexp.MustCompile(`^CVE-[0-9]{4}-[0-9]{4,}$`)

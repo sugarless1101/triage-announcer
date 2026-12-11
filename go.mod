@@ -1,4 +1,4 @@
-module vulns-news
+module triage-announcer
 
 go 1.25.0
 

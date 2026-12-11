@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/src/assessment"
-	"vulns-news/src/domain"
+	"triage-announcer/src/assessment"
+	"triage-announcer/src/domain"
 )
 
 func TestPrepareInputSerializesAssessmentAndSourceObservations(t *testing.T) {

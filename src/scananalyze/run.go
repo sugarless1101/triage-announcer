@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/feed"
-	"vulns-news/src/pipeline"
-	"vulns-news/src/processor"
-	"vulns-news/src/reposcan"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/feed"
+	"triage-announcer/src/pipeline"
+	"triage-announcer/src/processor"
+	"triage-announcer/src/reposcan"
 )
 
 const SchemaVersion = 1

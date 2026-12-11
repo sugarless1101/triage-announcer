@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/src/sourceinspect"
-	"vulns-news/src/traversal"
+	"triage-announcer/src/sourceinspect"
+	"triage-announcer/src/traversal"
 )
 
 func TestCoverageTraversalDifferential(t *testing.T) {

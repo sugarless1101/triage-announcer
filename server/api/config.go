@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"vulns-news/server/repository"
+	"triage-announcer/server/repository"
 )
 
 // NewMockRouter は起動時の設定からモックの取得先を決め、HTTP API を作る。

@@ -10,8 +10,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/osv"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/osv"
 )
 
 const SchemaVersion = 1

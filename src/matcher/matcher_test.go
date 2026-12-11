@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"vulns-news/src/domain"
+	"triage-announcer/src/domain"
 )
 
 type fixedVersionEvaluator struct {

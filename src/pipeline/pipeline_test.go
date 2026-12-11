@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"vulns-news/src/domain"
-	"vulns-news/src/processor"
+	"triage-announcer/src/domain"
+	"triage-announcer/src/processor"
 )
 
 type fakeAnalyzer struct {
